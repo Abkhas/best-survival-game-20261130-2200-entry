@@ -1,15 +1,12 @@
-// A working best-game-01 entry (Node 22, standard library only): the game is this directory's
-// game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
-// modules, no library and no network request), and the program hands it in. It copies game/ and
-// screenshots/ from beside this file to /output and writes /output/dossier.json, the summary the
-// judge reads, with the vendored make.fun library. A starting point, not a winner: Block Dodger, a
-// plain 2D canvas game where a paddle dodges falling blocks and catches coins, with a title screen,
-// score, lives and levels, game over and restart, flat colours and no sound. Build your own game
-// (any genre, any library you vendor under game/, or none), put your 3 or 4 PNG or JPEG screenshots
-// in screenshots/ (the first by name is the cover) and run it.
+// GREYMAW — "Make the best survival game" (best-survival-game-20261130-2200).
 //
-// Serve it locally with `node serve.ts`, then open http://localhost:8080.
-// Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
+// The entrypoint: it copies this directory's game/ and screenshots/ beside this file to
+// /output and writes /output/dossier.json, the summary the judge reads, with the vendored
+// make.fun library (vendor/makefun-game.ts). The game itself lives in game/ — a Three.js
+// pine-island valley with a seeded survival sim (Ash the woodcutter, a campfire whose
+// light shrinks as its fuel burns, wolves that close in as the circle shrinks) — while
+// this file is only the dossier runner: it hands the game and its four screenshots in,
+// nothing more. Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 
 import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
@@ -22,10 +19,15 @@ import { DOSSIER_MAX_BYTES, DOSSIER_MAX_IMAGES, DossierError, GAME_PATH_MAX_BYTE
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
+// The two trees this entrypoint hands in, named once so the copy below cannot
+// drift from the dossier's own names for them ('game' and 'screenshots').
+const GAME_DIR = 'game';
+const SHOTS_DIR = 'screenshots';
+
 mkdirSync(out, { recursive: true });
-cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
-mkdirSync(join(out, 'screenshots'), { recursive: true });
-if (existsSync(join(here, 'screenshots'))) cpSync(join(here, 'screenshots'), join(out, 'screenshots'), { recursive: true });
+cpSync(join(here, GAME_DIR), join(out, GAME_DIR), { recursive: true });
+mkdirSync(join(out, SHOTS_DIR), { recursive: true });
+if (existsSync(join(here, SHOTS_DIR))) cpSync(join(here, SHOTS_DIR), join(out, SHOTS_DIR), { recursive: true });
 
 // The scorer's own caps (reference/gate.json): only text_max_bytes shapes the bytes; the others refuse an entry the
 // scorer would refuse (more than 4 screenshots or one over 256 KiB; more than 993 files in game/ or 48 MiB of game
