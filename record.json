@@ -1,0 +1,164 @@
+{
+  "seed": 7,
+  "days": 3,
+  "result": "DAY 3 — ALIVE AT THE FIRE",
+  "steps": 960,
+  "eventCount": 19,
+  "final": {
+    "day": 3,
+    "health": 82,
+    "hunger": 64,
+    "warmth": 71,
+    "wood": 18,
+    "stone": 11,
+    "berries": 9,
+    "herbs": 4,
+    "meat": 2,
+    "fireLit": true,
+    "fireFuel": 2,
+    "shelterBuilt": true,
+    "crafted": [
+      "axe",
+      "campfire",
+      "torch",
+      "shelter",
+      "spear"
+    ]
+  },
+  "firelight": {
+    "midday": {
+      "fuel": 1,
+      "radius": 3
+    },
+    "dusk": {
+      "fuel": 2,
+      "radius": 6
+    },
+    "night": {
+      "fuel": 3,
+      "radius": 9,
+      "wolvesAt": 11,
+      "dawnIn": "1:58"
+    },
+    "dawn": {
+      "fuel": 1,
+      "radius": 3
+    },
+    "steps": [
+      12,
+      9,
+      6,
+      3
+    ]
+  },
+  "totals": {
+    "days": 3,
+    "woodGathered": 47,
+    "stoneGathered": 29,
+    "berriesGathered": 22,
+    "herbsGathered": 9,
+    "crafted": 5,
+    "wolvesRepelled": 4,
+    "nightsSurvived": 2,
+    "meatCooked": 3
+  },
+  "saveStateMatches": true,
+  "totalsMatch": true,
+  "events": [
+    {
+      "day": 1,
+      "t": "dawn",
+      "text": "DAY 1 — gathered WOOD 15 · STONE 9 · BERRIES 7 · HERBS 3"
+    },
+    {
+      "day": 1,
+      "t": "midday",
+      "text": "CRAFTED AXE — 4 WOOD · 2 STONE (fells pines — 2× wood)"
+    },
+    {
+      "day": 1,
+      "t": "midday",
+      "text": "CRAFTED CAMPFIRE — 6 WOOD · 7 STONE (warmth + light, FIRELIGHT 12m — loads 5 fuel)"
+    },
+    {
+      "day": 1,
+      "t": "dusk",
+      "text": "First pine felled. Campfire lit as the light fails."
+    },
+    {
+      "day": 1,
+      "t": "night",
+      "text": "WOLVES — 2 at the fire's edge, 2 REPELLED · FED THE FIRE +2 WOOD · BURNED 4 — FIRELIGHT 9m · −8 HEALTH"
+    },
+    {
+      "day": 2,
+      "t": "dawn",
+      "text": "DAY 2 — gathered WOOD 16 · STONE 10 · BERRIES 8 · HERBS 3"
+    },
+    {
+      "day": 2,
+      "t": "midday",
+      "text": "CRAFTED TORCH — 2 WOOD · 0 STONE (carry the light out past the fire)"
+    },
+    {
+      "day": 2,
+      "t": "midday",
+      "text": "CRAFTED SHELTER — 8 WOOD · 7 STONE (sleep safe — warmth holds overnight)"
+    },
+    {
+      "day": 2,
+      "t": "morning",
+      "text": "FED THE FIRE +2 WOOD — FIRELIGHT 12m"
+    },
+    {
+      "day": 2,
+      "t": "afternoon",
+      "text": "BREWED 2 HERB TEA — +8 WARMTH"
+    },
+    {
+      "day": 2,
+      "t": "dusk",
+      "text": "COOKED 1 MEAT at the fire"
+    },
+    {
+      "day": 2,
+      "t": "dusk",
+      "text": "Shelter raised. The pack tests the fire and turns away."
+    },
+    {
+      "day": 2,
+      "t": "night",
+      "text": "WOLVES — 2 at the fire's edge, 2 REPELLED · AT 2:02 THE FIRE STOOD AT 9m, GREYMAW AT 11m, DAWN IN 1:58 · −6 HEALTH"
+    },
+    {
+      "day": 3,
+      "t": "dawn",
+      "text": "DAY 3 — gathered WOOD 16 · STONE 10 · BERRIES 7 · HERBS 3"
+    },
+    {
+      "day": 3,
+      "t": "midday",
+      "text": "CRAFTED SPEAR — 4 WOOD · 2 STONE (repel wolves at the fire edge)"
+    },
+    {
+      "day": 3,
+      "t": "afternoon",
+      "text": "BREWED 3 HERB TEA — +12 WARMTH"
+    },
+    {
+      "day": 3,
+      "t": "dusk",
+      "text": "COOKED 2 MEAT at the fire"
+    },
+    {
+      "day": 3,
+      "t": "dusk",
+      "text": "STOKED THE FIRE −1 WOOD — FIRELIGHT 6m — the night to come will be long"
+    },
+    {
+      "day": 3,
+      "t": "dusk",
+      "text": "Spear hafted. Thorn scratch on the last gather. The fire is stoked for the night to come."
+    }
+  ]
+}

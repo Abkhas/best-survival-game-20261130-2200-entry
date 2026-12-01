@@ -1,0 +1,48 @@
+{
+  "checked_at": "2026-12-01T10:59:26Z",
+  "checks": [
+    {
+      "id": "src-syntax",
+      "status": "PASS",
+      "evidence": "node --check passes on all 14 game/src/*.js + capture.mjs. No Math.random / eval / new Function / fetch / XMLHttpRequest / localStorage / cookies / service worker anywhere in game/src or index.html (seeded mulberry32 only)."
+    },
+    {
+      "id": "screenshots",
+      "status": "PASS",
+      "evidence": "4 files, all 1280x800 JPEG q82, all under the 262,144-byte cap: 01-cover.jpg 113701 B (sha 967572f4168d96d0175e9c23e470d296ccbd3c312c174182cb2cfa076c3a2934); 02-night.jpg 101644 B (sha 20467d80c4b566568bad2099da8fcd843a2e49c2bc3c7f169ba38cfb59eefb90); 03-ledger.jpg 134051 B (sha 8177e420c4b921b51982d9b30ffe0427a060a4e300db644bcbec304d809eab10); 04-dawn.jpg 64238 B (sha ad587bc600b70be3e7788698e6a761310778928b423c04109e19e29cecef6ad8). Seed 7, no page errors (capture.mjs --shots, loop 5)."
+    },
+    {
+      "id": "dossier",
+      "status": "PASS",
+      "evidence": "main.ts (starter's, unchanged) copies game/ + screenshots/ to MAKEFUN_OUTPUT_DIR and writes dossier.json via the vendored buildDossier: 647534 B, keys cover/images/schema/text, 4 images embedded, cover index 0."
+    },
+    {
+      "id": "cover-freeze",
+      "status": "PASS",
+      "evidence": "Shot 01 (day gather cover) for v1: Ash at the forest edge with the axe raised, campfire + shelter + the gold FIRELIGHT ring behind, lake + pines + ruined cabin + stone circle in the frame, HUD 5 panels on the edges (vitals, day, firelight, inventory, tradeoff) + the quote strip. Deterministic seed 7. The firelight ring is the one live value that moves between shots — 3 m at midday on the cover, 9 m in the night (GREYMAW at 11 m), 6 m at dusk on the ledger, 3 m at dawn (it held) — that is the mechanic moving, not an inconsistency; every other number is identical on all four shots. The ring, the sign, the shelter and the storm wall are in the same staged positions in every loop."
+    },
+    {
+      "id": "record-match",
+      "status": "PASS",
+      "evidence": "record.json sha 6bde75e751abb8f6a9aecdcc18d46459e3e1eaea8cf45b8617fae3780225751c — byte-identical across two runs (determinism confirmed). Seed 7, DAY 3 — ALIVE AT THE FIRE, 960 steps, 19 events. Final: HEALTH 82 · HUNGER 64 · WARMTH 71 · WOOD 18 · STONE 11 · BERRIES 9 · HERBS 4 · MEAT 2 · FIRE FUEL 2. Firelight: midday 3m · dusk 6m · night 9m, wolves at 11m, dawn in 1:58 · dawn 3m. Totals: WOOD 47 · STONE 29 · BERRIES 22 · CRAFTED 5 · WOLVES REPELLED 4 · NIGHTS SURVIVED 2 · MEAT COOKED 3. saveStateMatches true, totalsMatch true."
+    },
+    {
+      "id": "textures-outlines",
+      "status": "PASS",
+      "evidence": "All entry files written fresh in this session for this bounty. The valley is authored, not flat primitives: terrain with seeded value-noise hills + a flat camp clearing + a lake bowl, 64 instanced pines (trunk + two cone layers, sway), a ruined cabin (3 walls + collapsed roof + chimney + smoke), a 7-stone circle, a campfire (stone ring + crossed logs + flame + embers + smoke + point light), a lean-to shelter (planks + pine boughs + bedroll), a wooden sign with a canvas-drawn face (FIRELIGHT SHRINKS — 12m → 9m → 6m → 3m — the fire's own label, game art, not an annotation box), a storm wall on the horizon, birds, stars, moon, dawn mist. Ash: hooded cloak + outline under-layer + beard + pack + boots + axe / torch / spear. Wolves: box-built bodies with glowing amber eyes; GREYMAW 1.35x, grey-white, scarred. Every number on the sheet traces to a named sim constant (FIRELIGHT_MAX 12, FIRELIGHT_STEP_M 3, RECIPES costs, TOTALS) or a live sim value — nothing invented. The dawn card's \"NIGHTS SURVIVED 3\" is the night just survived (the third); the ledger banner's \"NIGHTS SURVIVED 2\" is the count at the end of day 3, before that night — see README."
+    },
+    {
+      "id": "judge-scale",
+      "status": "PASS",
+      "evidence": "All 4 shots downscaled to 256x160 (in /tmp/greymaw-256/). THE 256 GATE: on the COVER the vitals/day/fire/inventory/tradeoff panels read as edge blocks + Ash + the fire + the gold ring + the shelter + the lake + the pines all read as shapes (PASS); on the NIGHT the gold firelight ring dominates + the fire glow pool + Ash at the fire + wolves at the edges with glowing eyes + the pines read (PASS); on the LEDGER the masthead + the 8-number banner (the biggest text in the frame) + the craft list + the fire line read, and Ash + the ring + the shelter read on the right (PASS); on the DAWN the victory card (GREYMAW / DAY 4 DAWNS / tally / GATHER AGAIN) dominates and Ash + the fire + the ring + the shelter + the lake + the pines read below it (PASS — marginal: the retreating wolves are not distinguishable at 256, but the card carries the shot)."
+    },
+    {
+      "id": "freshness",
+      "status": "PASS",
+      "evidence": "Every entry file written fresh in this session from the survival brief: game/src (14 files) + game/index.html + main.ts + capture.mjs + README.md + record.json + checks.json + the 4 screenshots. The only non-authored files are vendor/makefun-game.ts (the kit's dossier library, unchanged) and game/vendor/three.min.js (the r150+ UMD Three.js public library, vendored as *.min.js). No dev/ scratch directory in the repo. No eval / new Function / service worker / cookies / network requests in game/src or index.html; no Math.random() anywhere (seeded mulberry32 only). No invented values, no copied rival art/text/layout — the quote, the names (ASH, GREYMAW) and the numbers are our own."
+    }
+  ],
+  "entry": "GREYMAW v1 — best-survival-game-20261130-2200",
+  "result": "8/8 PASS",
+  "seed": 7
+}
